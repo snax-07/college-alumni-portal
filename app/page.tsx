@@ -1,10 +1,18 @@
  'use client'
-
-import { useState } from 'react'
-import { Dialog, DialogPanel } from '@headlessui/react'
-import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline'
-import Link from 'next/link'
-
+ import { Badge } from "@/components/ui/badge"
+import {motion} from 'framer-motion'
+import { Button } from "@/components/ui/button"
+import {ArrowRight} from 'lucide-react'
+import Image from 'next/image'
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
 const navigation = [
   { name: 'Product', href: '/login' },
   { name: 'Features', href: '#' },
@@ -12,157 +20,150 @@ const navigation = [
   { name: 'Company', href: '#' },
 ]
 export default function Home() {
-
-    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   return (
-  
+    <div className="flex  flex-col">
+      <header className ='sticky top-0 z-10 p-4 w-full backdrop-blur-lg'>
+        <div className='flex gap-2 justify-start font-bold items-center'>
+          <div className='bg-white p-1.5 px-3.5 rounded-full font-2xl font-bold'>
+            C
+          </div>
+          <div className="text-white">COCSIT</div>
+        </div> 
+      </header> 
 
 
-    <div className="bg-white">
-      <header className="absolute inset-x-0 top-0 z-50">
-        <nav aria-label="Global" className="flex items-center justify-between p-6 lg:px-8">
-          <div className="flex lg:flex-1">
-            <a href="#" className="-m-1.5 p-1.5">
-              <span className="sr-only">Your Company</span>
-              <img
-                alt=""
-                src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=600"
-                className="h-8 w-auto"
-              />
-            </a>
-          </div>
-          <div className="flex lg:hidden">
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(true)}
-              className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-700"
-            >
-              <span className="sr-only">Open main menu</span>
-              <Bars3Icon aria-hidden="true" className="size-6" />
-            </button>
-          </div>
-          <div className="hidden lg:flex lg:gap-x-12">
-            {navigation.map((item) => (
-              <Link key={item.name} href={item.href}>{item.name}</Link>
-            ))}
-          </div>
-          <div className="hidden lg:flex lg:flex-1 lg:justify-end">
-            <a href="#" className="text-sm/6 font-semibold text-gray-900">
-              Log in <span aria-hidden="true">&rarr;</span>
-            </a>
-          </div>
-        </nav>
-        <Dialog open={mobileMenuOpen} onClose={setMobileMenuOpen} className="lg:hidden">
-          <div className="fixed inset-0 z-50" />
-          <DialogPanel className="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white p-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
-            <div className="flex items-center justify-between">
-              <a href="#" className="-m-1.5 p-1.5">
-                <span className="sr-only">Your Company</span>
-                <img
-                  alt=""
-                  src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=600"
-                  className="h-8 w-auto"
+
+      <main>
+        <section className="flex flex-col items-center py-20 bg-black">
+            <div className="flex flex-col justify-center items-center px-4">
+                <motion.div 
+                initial = {{opacity : 0 , y : 20}}
+                animate = {{opacity : 1 , y :20}}
+                transition={{ duration : 2}}
+                  className="text-center mb-18"
+                >
+                  <Badge className="mb-4 rounded-full px-4 py-1.5 text-sm font-medium" variant="secondary">
+                Now Available
+              </Badge>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6 bg-clip-text text-white bg-gradient-to-r from-foreground to-foreground/70">
+                Streamline Your Business Operations
+              </h1>
+              <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
+                The comprehensive platform that empowers teams to collaborate efficiently, automate workflows, and
+                achieve outstanding results. Transform your business processes today.
+              </p>
+                <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                     <Button size="lg" className="rounded-full h-12 px-8 text-base">
+                  Start Free Trial
+                  <ArrowRight className="ml-2 size-4" />
+                </Button>
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="rounded-full h-12 px-8 text-white text-base bg-transparent"
+                  // href="/demo"
+                >
+                  Book a Demo
+                </Button>
+                </div>
+                </motion.div>
+
+                <motion.div 
+                initial = {{opacity : 0 , y : 30}}
+                animate= {{opacity : 1 , y : 0}}
+                transition={{duration : 2}}>
+
+                   <div className="rounded-xl overflow-hidden shadow-2xl border border-border/40 bg-gradient-to-b from-background to-muted/20">
+                <Image
+                  src="https://images.ctfassets.net/fevtq3bap7tj/t89uGNZc7y083baSCpG24/f1f280f0ba69ff6040878984b435f5cb/Saas-dashboard_.svg"
+                  width={1400}
+                  height={800}
+                  alt="WorkFlow Pro dashboard"
+                  className="w-full h-auto"
+                  priority
                 />
-              </a>
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen(false)}
-                className="-m-2.5 rounded-md p-2.5 text-gray-700"
-              >
-                <span className="sr-only">Close menu</span>
-                <XMarkIcon aria-hidden="true" className="size-6" />
-              </button>
-            </div>
-            <div className="mt-6 flow-root">
-              <div className="-my-6 divide-y divide-gray-500/10">
-                <div className="space-y-2 py-6">
-                  {navigation.map((item) => (
-                    <a
-                      key={item.name}
-                      href={item.href}
-                      className="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-900 hover:bg-gray-50"
-                    >
-                      {item.name}
-                    </a>
-                  ))}
-                </div>
-                <div className="py-6">
-                  <a
-                    href="#"
-                    className="-mx-3 block rounded-lg px-3 py-2.5 text-base/7 font-semibold text-gray-900 hover:bg-gray-50"
-                  >
-                    Log in
-                  </a>
-                </div>
+                <div className="absolute inset-0 rounded-xl ring-1 ring-inset ring-black/10 dark:ring-white/10"></div>
               </div>
-            </div>
-          </DialogPanel>
-        </Dialog>
-      </header>
-
-      <div className="relative isolate px-6 pt-14 lg:px-8">
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-0 -top-40 -z-10 transform-gpu overflow-hidden blur-3xl sm:-top-80"
-        >
-          <div
-            style={{
-              clipPath:
-                'polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)',
-            }}
-            className="relative left-[calc(50%-11rem)] aspect-1155/678 w-144.5 -translate-x-1/2 rotate-30 bg-linear-to-tr from-[#ff80b5] to-[#9089fc] opacity-30 sm:left-[calc(50%-30rem)] sm:w-288.75"
-          />
-        </div>
+                </motion.div>
+                
+              </div>
+        </section>
 
 
-        <div className="mx-auto max-w-2xl py-32 sm:py-48 lg:py-56">
+        <section>
+          <motion.div 
+          initial = {{opacity : 0 , z : -90 , y : 30}}
+          animate = {{ opacity : 1 , z : 0 , y : 0}}
+          transition={{duration : 2}}>
+                <div className="flex flex-col gap-2 justify-center items-center">
+                  <div className=" text-center">
+                    <Badge variant="secondary">Features</Badge>
+                    <h1>Everything you need to succeed</h1>
+                    <p>Our comprehensive platform provide all the mentors and,
+                      all that things that you need.
+                    </p>
+                  </div>
 
-
-          <div className="hidden sm:mb-8 sm:flex sm:justify-center">
-            <div className="relative rounded-full px-3 py-1 text-sm/6 text-gray-600 ring-1 ring-gray-900/10 hover:ring-gray-900/20">
-              Announcing our next round of funding.{' '}
-              <a href="#" className="font-semibold text-indigo-600">
-                <span aria-hidden="true" className="absolute inset-0" />
-                Read more <span aria-hidden="true">&rarr;</span>
-              </a>
-            </div>
-          </div>
-
-
-          <div className="text-center">
-            <h1 className="text-5xl font-semibold tracking-tight text-balance text-gray-900 sm:text-7xl">
-              Data to enrich your online business
-            </h1>
-            <p className="mt-8 text-lg font-medium text-pretty text-gray-500 sm:text-xl/8">
-              Anim aute id magna aliqua ad ad non deserunt sunt. Qui irure qui lorem cupidatat commodo. Elit sunt amet
-              fugiat veniam occaecat.
-            </p>
-            <div className="mt-10 flex items-center justify-center gap-x-6">
-              <a
-                href="#"
-                className="rounded-md bg-indigo-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
-              >
-                Get started
-              </a>
-              <a href="#" className="text-sm/6 font-semibold text-gray-900">
-                Learn more <span aria-hidden="true">→</span>
-              </a>
-            </div>
-          </div>
-        </div>
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-0 top-[calc(100%-13rem)] -z-10 transform-gpu overflow-hidden blur-3xl sm:top-[calc(100%-30rem)]"
-        >
-          <div
-            style={{
-              clipPath:
-                'polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)',
-            }}
-            className="relative left-[calc(50%+3rem)] aspect-1155/678 w-144.5 -translate-x-1/2 bg-linear-to-tr from-[#ff80b5] to-[#9089fc] opacity-30 sm:left-[calc(50%+36rem)] sm:w-288.75"
-          />
-        </div>
-      </div>
+                  <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                       <Card className="h-full overflow-hidden border-border/40 bg-gradient-to-b from-background to-muted/10 backdrop-blur transition-all hover:shadow-md">
+                    <CardContent className="p-6 flex flex-col h-full">
+                      <div className="size-10 rounded-full bg-primary/10 dark:bg-primary/20 flex items-center justify-center text-primary mb-4">
+                        🎓
+                      </div>
+                      <h3 className="text-xl font-bold mb-2">Verified Alumni Profiles</h3>
+                      <p className="text-muted-foreground">Each user creates a comprehensive profile that includes their academic background, work experience, social links, bio, and areas of interest. Verification through official college records ensures authenticity.</p>
+                    </CardContent>
+                  </Card>
+                       <Card className="h-full overflow-hidden border-border/40 bg-gradient-to-b from-background to-muted/10 backdrop-blur transition-all hover:shadow-md">
+                    <CardContent className="p-6 flex flex-col h-full">
+                      <div className="size-10 rounded-full bg-primary/10 dark:bg-primary/20 flex items-center justify-center text-primary mb-4">
+                        🎓
+                      </div>
+                      <h3 className="text-xl font-bold mb-2">Verified Alumni Profiles</h3>
+                      <p className="text-muted-foreground">Each user creates a comprehensive profile that includes their academic background, work experience, social links, bio, and areas of interest. Verification through official college records ensures authenticity.</p>
+                    </CardContent>
+                  </Card>
+                       <Card className="h-full overflow-hidden border-border/40 bg-gradient-to-b from-background to-muted/10 backdrop-blur transition-all hover:shadow-md">
+                    <CardContent className="p-6 flex flex-col h-full">
+                      <div className="size-10 rounded-full bg-primary/10 dark:bg-primary/20 flex items-center justify-center text-primary mb-4">
+                        🎓
+                      </div>
+                      <h3 className="text-xl font-bold mb-2">Verified Alumni Profiles</h3>
+                      <p className="text-muted-foreground">Each user creates a comprehensive profile that includes their academic background, work experience, social links, bio, and areas of interest. Verification through official college records ensures authenticity.</p>
+                    </CardContent>
+                  </Card>
+                       <Card className="h-full overflow-hidden border-border/40 bg-gradient-to-b from-background to-muted/10 backdrop-blur transition-all hover:shadow-md">
+                    <CardContent className="p-6 flex flex-col h-full">
+                      <div className="size-10 rounded-full bg-primary/10 dark:bg-primary/20 flex items-center justify-center text-primary mb-4">
+                        🎓
+                      </div>
+                      <h3 className="text-xl font-bold mb-2">Verified Alumni Profiles</h3>
+                      <p className="text-muted-foreground">Each user creates a comprehensive profile that includes their academic background, work experience, social links, bio, and areas of interest. Verification through official college records ensures authenticity.</p>
+                    </CardContent>
+                  </Card>
+                       <Card className="h-full overflow-hidden border-border/40 bg-gradient-to-b from-background to-muted/10 backdrop-blur transition-all hover:shadow-md">
+                    <CardContent className="p-6 flex flex-col h-full">
+                      <div className="size-10 rounded-full bg-primary/10 dark:bg-primary/20 flex items-center justify-center text-primary mb-4">
+                        🎓
+                      </div>
+                      <h3 className="text-xl font-bold mb-2">Verified Alumni Profiles</h3>
+                      <p className="text-muted-foreground">Each user creates a comprehensive profile that includes their academic background, work experience, social links, bio, and areas of interest. Verification through official college records ensures authenticity.</p>
+                    </CardContent>
+                  </Card>
+                       <Card className="h-full overflow-hidden border-border/40 bg-gradient-to-b from-background to-muted/10 backdrop-blur transition-all hover:shadow-md">
+                    <CardContent className="p-6 flex flex-col h-full">
+                      <div className="size-10 rounded-full bg-primary/10 dark:bg-primary/20 flex items-center justify-center text-primary mb-4">
+                        🎓
+                      </div>
+                      <h3 className="text-xl font-bold mb-2">Verified Alumni Profiles</h3>
+                      <p className="text-muted-foreground">Each user creates a comprehensive profile that includes their academic background, work experience, social links, bio, and areas of interest. Verification through official college records ensures authenticity.</p>
+                    </CardContent>
+                  </Card>
+                  </div>
+                </div>
+          </motion.div>
+        </section>
+      </main>
     </div>
   );
 }
